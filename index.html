@@ -247,6 +247,19 @@ body {
   font-size: 14.5px; font-weight: 800; letter-spacing: .04em; line-height: 1.4;
   box-shadow: 0 2px 6px rgba(15,40,28,.22);
 }
+/* 일시 행: 맨 윗줄 강조 (붉은 뱃지 + 한 줄 고정) */
+.sched-row.sched-date {
+  flex-wrap: nowrap;
+  background: linear-gradient(180deg, #fffdf7 0%, #fdf3e0 100%);
+  border-color: rgba(200,150,62,.62);
+}
+.sched-date .part-badge {
+  background: linear-gradient(180deg, #b5313d 0%, #982330 58%, #871d28 100%);
+  border-color: rgba(255,222,166,.55);
+  box-shadow: 0 2px 6px rgba(140,30,42,.24);
+  flex: 0 0 auto;
+}
+.sched-date .part-name { white-space: nowrap; letter-spacing: -.015em; }
 .pipe { color: #b8893a; font-weight: 700; }
 .part-name { font-weight: 800; letter-spacing: -.01em; }
 .part-sub { font-weight: 600; color: #46584b; font-size: .92em; }
@@ -492,6 +505,9 @@ legend { padding: 0; width: 100%; }
   .sched-row { gap: 0 6px; padding: 10px 4px; }
   .part-badge { min-width: 46px; padding: 3px 9px; font-size: 15px; }
   .part-sub { font-size: .88em; }
+  .sched-date { gap: 0 5px; padding-left: 3px; padding-right: 3px; }
+  .sched-date .part-badge { min-width: 42px; padding: 3px 7px; font-size: 14px; }
+  .sched-date .part-name { font-size: 15.5px; }
 }
 
 /* ----- 모션 줄이기 설정 ----- */
@@ -655,7 +671,12 @@ legend { padding: 0; width: 100%; }
     <div class="card-body">
       <p class="message">예수님의 성탄을 함께 기뻐하고<br>그 사랑과 감사의 마음을 나누는<br>즐거운 성탄의 자리에<br>여러분을 초대합니다.</p>
 
-      <div class="schedule" aria-label="순서 안내">
+      <div class="schedule" aria-label="일시 및 순서 안내">
+        <div class="sched-row sched-date">
+          <span class="part-badge">일시</span>
+          <span class="pipe" aria-hidden="true">|</span>
+          <span class="part-name">2026년 12월 25일(금)</span>
+        </div>
         <div class="sched-row">
           <span class="part-badge">1부</span>
           <span class="pipe" aria-hidden="true">|</span>
