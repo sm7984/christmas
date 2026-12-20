@@ -485,6 +485,123 @@ legend { padding: 0; width: 100%; }
 }
 .card-foot .foot-star { width: 11px; height: 11px; fill: #b8893a; flex: 0 0 auto; }
 
+/* ----- 신청 현황 (터치해서 펼치기 · 인원 숫자만) ----- */
+.status { margin: 0 0 10px; }
+.status-toggle {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; min-height: 50px; padding: 8px 12px 8px 10px;
+  font: inherit; text-align: left; color: #16382a;
+  background: linear-gradient(180deg, #fdf5e4 0%, #f8ecd5 100%);
+  border: 1px solid var(--gold-soft);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 3px rgba(255,253,248,.72), 0 6px 14px rgba(112,84,34,.10);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .08s ease;
+}
+.status-toggle:hover { border-color: #d2ad62; }
+.status-toggle:active { transform: scale(.995); }
+.status-toggle:focus-visible { outline: 3px solid #1f5c40; outline-offset: 2px; }
+.status-toggle[aria-expanded="true"] {
+  border-color: rgba(200,150,62,.78);
+  box-shadow: inset 0 0 0 3px rgba(255,253,248,.72), 0 6px 14px rgba(112,84,34,.16);
+}
+.status-toggle-icon {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #f3d796;
+  background: linear-gradient(180deg, #23583e 0%, #173f2c 100%);
+  border: 1px solid rgba(200,150,62,.80);
+  box-shadow: 0 2px 6px rgba(15,40,28,.20), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.status-toggle-icon svg { width: 18px; height: 18px; display: block; }
+.status-toggle-label {
+  flex: 1 1 auto; min-width: 0;
+  font-size: clamp(16px, 4.2vw, 17px); font-weight: 800; letter-spacing: -.01em;
+  color: #16382a; line-height: 1.35; word-break: keep-all;
+}
+.status-toggle-count {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 46px; padding: 3px 10px;
+  font-size: 14px; font-weight: 800; line-height: 1.4;
+  color: #fff8ea; font-variant-numeric: tabular-nums; white-space: nowrap;
+  background: linear-gradient(180deg, #23583e 0%, #173f2c 100%);
+  border: 1px solid rgba(200,150,62,.75); border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(15,40,28,.16);
+}
+.status-chevron { flex: 0 0 auto; width: 18px; height: 18px; color: #a8772e; transition: transform .25s ease; }
+.status-toggle[aria-expanded="true"] .status-chevron { transform: rotate(180deg); }
+.status-collapse {
+  display: grid; grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .3s cubic-bezier(.2,.7,.2,1), visibility 0s linear .3s;
+}
+.status-collapse.is-open {
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows .3s cubic-bezier(.2,.7,.2,1), visibility 0s;
+}
+.status-collapse-inner { min-height: 0; overflow: hidden; }
+.status-panel-wrap { padding: 10px 6px 6px; margin: 0 -6px; }
+.status-panel {
+  position: relative;
+  padding: 14px 15px 12px;
+  background: linear-gradient(180deg, #fdf5e4 0%, #f8ecd5 100%);
+  border: 1px solid var(--gold-soft);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 4px rgba(255,253,248,.72), 0 8px 18px rgba(112,84,34,.10);
+}
+.status-panel::before, .status-panel::after {
+  content: ""; position: absolute; width: 17px; height: 17px;
+  border: 1.5px solid rgba(200,150,62,.65); pointer-events: none;
+}
+.status-panel::before { top: 4px; left: 4px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.status-panel::after { bottom: 4px; right: 4px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.status-total { text-align: center; padding: 2px 0 10px; }
+.status-cap { display: block; font-size: 15px; font-weight: 700; color: #6a521f; letter-spacing: .02em; word-break: keep-all; }
+.status-total-num {
+  margin: 2px 0 0; line-height: 1.12;
+  font-family: var(--font-serif); color: #16382a;
+}
+.status-total-num strong {
+  font-size: clamp(40px, 11vw, 48px); font-weight: 800; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.status-total-num .unit { margin-left: 4px; font-family: var(--font-sans); font-size: 19px; font-weight: 800; color: #1f4b35; }
+.status-groups { list-style: none; margin: 0; padding: 0; }
+.status-row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 4px 10px; padding: 7px 2px;
+  border-top: 1px dashed rgba(200,150,62,.42);
+}
+.status-row-name { font-size: 16px; font-weight: 800; color: #1c3a2a; letter-spacing: -.005em; }
+.status-row-count { font-size: 16px; font-weight: 800; color: var(--red-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.status-row-count.zero { color: #7d827a; font-weight: 700; }
+.status-bar { grid-column: 1 / -1; height: 7px; border-radius: 99px; background: rgba(200,150,62,.20); overflow: hidden; }
+.status-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #b8893a, #e8c274); transition: width .5s ease; }
+.status-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 8px; padding-top: 9px; border-top: 1px solid rgba(200,150,62,.35);
+}
+.status-updated { font-size: 13.5px; font-weight: 600; color: #6b6a5f; line-height: 1.4; word-break: keep-all; }
+.status-updated.is-error { color: var(--red-deep); }
+.status-refresh {
+  display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+  min-height: 34px; padding: 5px 12px 5px 10px;
+  font: inherit; font-size: 13.5px; font-weight: 800; color: #1c4a34;
+  background: #fffdf8; border: 1.5px solid rgba(31,83,57,.55); border-radius: 999px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, transform .08s ease;
+}
+.status-refresh:hover { background: #f7f1e2; }
+.status-refresh:active { transform: translateY(1px); }
+.status-refresh:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.status-refresh:disabled { cursor: default; opacity: .7; }
+.status-refresh svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.status-refresh.is-loading svg { animation: spin 1s linear infinite; }
+.status-msg { margin: 0; padding: 10px 4px; text-align: center; font-size: 15px; font-weight: 700; color: #5a4a2a; line-height: 1.5; word-break: keep-all; }
+.status-msg.is-error { color: #8a1c28; }
+.status-note { margin: 9px 0 0; text-align: center; font-size: 13px; color: #6f756c; line-height: 1.45; word-break: keep-all; }
+
 /* ----- 아주 작은 화면 ----- */
 @media (max-width: 370px) {
   .stage { padding-left: 9px; padding-right: 9px; }
@@ -513,6 +630,7 @@ legend { padding: 0; width: 100%; }
 /* ----- 모션 줄이기 설정 ----- */
 @media (prefers-reduced-motion: reduce) {
   .invite, .bell-holder, .spark, .done-seal, .submit-btn.is-loading .btn-star { animation: none !important; }
+  .status-collapse, .status-chevron { transition: none !important; }
   * { scroll-behavior: auto !important; }
 }
 </style>
@@ -703,6 +821,46 @@ legend { padding: 0; width: 100%; }
           <div class="ribbon"><span id="rsvpTitle">참석 여부를 알려 주세요</span></div>
         </div>
 
+        <!-- ===== 신청 현황 (터치해서 펼치기 · 인원 숫자만 · 이름은 표시하지 않음) ===== -->
+        <section class="status" id="status" aria-labelledby="statusTitle">
+          <button type="button" class="status-toggle" id="statusToggle" aria-expanded="false" aria-controls="statusPanel">
+            <span class="status-toggle-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15 4.2a3.5 3.5 0 0 1 0 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="status-toggle-label" id="statusTitle">신청 현황 보기</span>
+            <span class="status-toggle-count" id="statusToggleCount" hidden></span>
+            <svg class="status-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="status-collapse" id="statusPanel" aria-hidden="true" inert>
+            <div class="status-collapse-inner">
+              <div class="status-panel-wrap">
+                <div class="status-panel">
+                  <p class="status-msg" id="statusLoading" role="status" aria-live="polite">신청 현황을 불러오는 중…</p>
+                  <p class="status-msg is-error" id="statusError" role="status" aria-live="polite" hidden>현황을 불러오지 못했어요.<br>잠시 후 새로고침을 눌러 주세요.</p>
+
+                  <div id="statusBody" aria-live="polite" hidden>
+                    <div class="status-total">
+                      <span class="status-cap">지금까지 답장해 주신 분</span>
+                      <p class="status-total-num"><strong id="statusTotal">0</strong><span class="unit">명</span></p>
+                    </div>
+                    <ul class="status-groups" id="statusGroups" aria-label="소속별 신청 인원"></ul>
+                  </div>
+
+                  <div class="status-foot">
+                    <span class="status-updated" id="statusUpdated">불러오는 중…</span>
+                    <button type="button" class="status-refresh" id="statusRefresh" aria-label="신청 현황 새로고침">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span>새로고침</span>
+                    </button>
+                  </div>
+                  <p class="status-note">이름은 보이지 않고, 인원 숫자만 보여 드립니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <form id="form" novalidate>
           <fieldset>
             <legend class="field-label">참석 여부 <span class="tag tag-req">필수</span></legend>
@@ -767,6 +925,7 @@ legend { padding: 0; width: 100%; }
           <button type="button" id="again" class="again-btn">다른 가족 답장하기</button>
         </section>
       </section>
+
     </div>
 
     <footer class="card-foot">
@@ -931,6 +1090,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxiC7keOW_QG7d_2Cdinc9Xr0
 
     $('rsvpHead').hidden = true;
     $('form').hidden = true;
+    $('status').hidden = true;
     $('done').hidden = false;
     refreshSnow();
 
@@ -976,6 +1136,8 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxiC7keOW_QG7d_2Cdinc9Xr0
       if (r && r.ok) {
         lastReply = reply;
         showDone(r);
+        loadStatus();
+        window.setTimeout(loadStatus, 1500);
       } else {
         updateSendButton();
         showError((r && typeof r.message === 'string' && r.message) ? r.message : '답장을 보내지 못했습니다. 잠시 후 다시 눌러 주세요.');
@@ -999,6 +1161,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxiC7keOW_QG7d_2Cdinc9Xr0
     $('done').hidden = true;
     $('form').hidden = false;
     $('rsvpHead').hidden = false;
+    $('status').hidden = false;
     updateSendButton();
     refreshSnow();
 
@@ -1010,8 +1173,120 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxiC7keOW_QG7d_2Cdinc9Xr0
     }
   });
 
+  /* ----- 신청 현황 (총 인원 · 소속별 인원 숫자만) ----- */
+  var statusData = null;
+  var statusLoading = false;
+  var statusOpen = false;
+
+  function setStatusOpen(open) {
+    statusOpen = !!open;
+    var toggle = $('statusToggle');
+    var panel = $('statusPanel');
+    toggle.setAttribute('aria-expanded', statusOpen ? 'true' : 'false');
+    $('statusTitle').textContent = statusOpen ? '신청 현황 접기' : '신청 현황 보기';
+    panel.classList.toggle('is-open', statusOpen);
+    panel.setAttribute('aria-hidden', statusOpen ? 'false' : 'true');
+    if (statusOpen) {
+      panel.removeAttribute('inert');
+    } else {
+      panel.setAttribute('inert', '');
+    }
+  }
+
+  $('statusToggle').addEventListener('click', function () { setStatusOpen(!statusOpen); });
+
+  function setStatusView(view) {
+    $('statusLoading').hidden = view !== 'loading';
+    $('statusError').hidden = view !== 'error';
+    $('statusBody').hidden = view !== 'ready';
+  }
+
+  function renderStatus(s) {
+    statusData = s;
+    $('statusTotal').textContent = String(s.total);
+    $('statusToggleCount').textContent = String(s.total) + '명';
+    $('statusToggleCount').hidden = false;
+
+    var box = $('statusGroups');
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var max = 1;
+    s.groups.forEach(function (g) {
+      if (g && typeof g.count === 'number' && g.count > max) max = g.count;
+    });
+    s.groups.forEach(function (g) {
+      if (!g) return;
+      var count = (typeof g.count === 'number') ? g.count : 0;
+
+      var li = document.createElement('li');
+      li.className = 'status-row';
+
+      var name = document.createElement('span');
+      name.className = 'status-row-name';
+      name.textContent = String(g.name || '');
+
+      var cnt = document.createElement('span');
+      cnt.className = 'status-row-count' + (count === 0 ? ' zero' : '');
+      cnt.textContent = count + '명';
+
+      var bar = document.createElement('span');
+      bar.className = 'status-bar';
+      var fill = document.createElement('i');
+      fill.style.width = (count > 0 ? Math.max(6, Math.round(count / max * 100)) : 0) + '%';
+      bar.appendChild(fill);
+
+      li.appendChild(name);
+      li.appendChild(cnt);
+      li.appendChild(bar);
+      box.appendChild(li);
+    });
+
+    var updated = $('statusUpdated');
+    updated.classList.remove('is-error');
+    updated.textContent = (typeof s.updated === 'string' && s.updated.trim())
+      ? s.updated.trim() + ' 기준'
+      : '방금 확인';
+  }
+
+  function statusFailed() {
+    statusLoading = false;
+    var btn = $('statusRefresh');
+    btn.disabled = false;
+    btn.classList.remove('is-loading');
+    var updated = $('statusUpdated');
+    if (statusData) {
+      updated.textContent = '새로고침하지 못했어요. 잠시 후 다시 눌러 주세요.';
+      updated.classList.add('is-error');
+    } else {
+      updated.textContent = '연결을 확인해 주세요';
+      setStatusView('error');
+    }
+  }
+
+  function loadStatus() {
+    if (statusLoading || document.hidden) return;
+    statusLoading = true;
+    var btn = $('statusRefresh');
+    btn.disabled = true;
+    btn.classList.add('is-loading');
+    if (!statusData) setStatusView('loading');
+
+    callServer('status').then(function (s) {
+      if (!s || typeof s.total !== 'number' || !Array.isArray(s.groups)) { statusFailed(); return; }
+      statusLoading = false;
+      btn.disabled = false;
+      btn.classList.remove('is-loading');
+      renderStatus(s);
+      setStatusView('ready');
+    }).catch(statusFailed);
+  }
+
+  $('statusRefresh').addEventListener('click', function () { loadStatus(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadStatus(); });
+  window.setInterval(loadStatus, 60000);
+
   /* ----- 시작 ----- */
   applyConfig(config);
+  loadStatus();
   callServer('config').then(function (c) {
     applyConfig(c);
   }).catch(function () {
